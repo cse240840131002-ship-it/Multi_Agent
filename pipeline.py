@@ -31,7 +31,7 @@ def run_research_pipeline(topic: str) -> dict:
     reader_result=reader_agent.invoke({
               "messages":[("user",
                            f"based on following search result about '{topic}',"
-                           f"pick the most relevent URLband scrapnit for deeper content.\n\n"
+                           f"pick the most relevent URLband scrapnit for deeper content.S"
                            f"Search Result:\n{state['search_result'][:800]}"
                   
               )]  
@@ -49,8 +49,8 @@ def run_research_pipeline(topic: str) -> dict:
     print("="*50+ "\n")
 
     research_combined = (
-        f"SEARCH RESULT :\n{state['search_result']}\n\n"
-        f"DETAILED SCRAPED CONTENT :\n{state['scraped_content']}"
+        f"SEARCH RESULT :{state['search_result']}"
+        f"DETAILED SCRAPED CONTENT :{state['scraped_content']}"
     )
 
     state["report"]= writer_chain.invoke({
